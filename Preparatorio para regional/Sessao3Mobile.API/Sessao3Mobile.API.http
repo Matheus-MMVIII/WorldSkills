@@ -1,0 +1,6 @@
+@Sessao3Mobile.API_HostAddress = http://localhost:5023
+
+GET {{Sessao3Mobile.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
