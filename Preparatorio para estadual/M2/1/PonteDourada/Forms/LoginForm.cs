@@ -1,5 +1,5 @@
 ﻿using PonteDourada.Models;
-using PonteDourada.Repositories;
+using PonteDourada.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,8 +22,9 @@ namespace PonteDourada.Forms
             lblMensagem.Text = "";
 
             string login = txtUsuario.Text.Trim();
+            string senha = txtSenha.Text;
 
-            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(txtSenha.Text))
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(senha))
             {
                 lblMensagem.Text = "Preencha usuário e senha.";
                 return;
@@ -31,22 +32,45 @@ namespace PonteDourada.Forms
 
             try
             {
-                UsuarioRepository repository = new();
+                AutenticacaoService service = new();
 
-                Usuario? usuario = repository.BuscarPorLogin(login);
+                var usuario = service.Autenticar(login, senha);
 
                 if (usuario == null)
                 {
-                    lblMensagem.Text = "Usuário não encontrado.";
+                    lblMensagem.Text = "Usuário ou senha inválidos.";
                     return;
                 }
 
-                MessageBox.Show(
-                    $"Usuário encontrado!\nPerfil: {usuario.Perfil}",
-                    "Consulta realizada",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
+                switch (usuario.Perfil)
+                {
+                    case "Fornecedor":
+
+                        ProdutosForm produtosForm = new(usuario);
+
+                        produtosForm.FormClosed += (s, args) => Close();
+
+                        produtosForm.Show();
+                        Hide();
+
+                        break;
+
+                    case "Cliente":
+
+                        SolicitacoesForm solicitacoesForm = new(usuario);
+
+                        solicitacoesForm.FormClosed += (s, args) => Close();
+
+                        solicitacoesForm.Show();
+                        Hide();
+
+                        break;
+
+                    default:
+
+                        lblMensagem.Text = "Perfil de usuário inválido.";
+                        break;
+                }
             }
             catch (Exception ex)
             {
