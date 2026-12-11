@@ -2,6 +2,8 @@ using Microsoft.Data.SqlClient;
 using PonteDourada.Data;
 using PonteDourada.Models;
 
+namespace PonteDourada.Repositories;
+
 public class UsuarioRepository
 {
     public Usuario? BuscarPorLogin(string login)
@@ -20,9 +22,10 @@ public class UsuarioRepository
             LEFT JOIN Cliente c ON c.Id = u.Id
             LEFT JOIN Fornecedor f ON f.Id = u.Id
             WHERE u.Login = @Login;
-        ";//SQL gerado por IA
+        ";
 
-        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlConnection conexao =
+            ConexaoBD.CriarConexao();
 
         using SqlCommand comando = new(sql, conexao);
 

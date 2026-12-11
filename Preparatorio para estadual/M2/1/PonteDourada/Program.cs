@@ -1,12 +1,14 @@
-using PonteDourada.Data;
+using PonteDourada.Forms;
 
 namespace PonteDourada;
 
-static class Program
+internal static class Program
 {
-    
+    [STAThread]
     static void Main()
     {
-        TesteConexao.Executar();
+        ApplicationConfiguration.Initialize();
+
+        Application.Run(new LoginForm());
     }    
 }
