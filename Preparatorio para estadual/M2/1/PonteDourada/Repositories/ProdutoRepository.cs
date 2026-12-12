@@ -1,6 +1,7 @@
 using System.Data;
 using Microsoft.Data.SqlClient;
 using PonteDourada.Data;
+using PonteDourada.Models;
 
 namespace PonteDourada.Repositories;
 
@@ -35,5 +36,75 @@ public class ProdutoRepository
         adapter.Fill(tabela);
 
         return tabela;
+    }
+
+    public List<TipoProduto> ListarTipos()
+    {
+        const string sql = @"
+            SELECT Id, Nome
+            FROM TiposProduto
+            ORDER BY Nome;
+        ";
+
+        List<TipoProduto> tipos = new();
+
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlCommand comando = new(sql, conexao);
+
+        conexao.Open();
+
+        using SqlDataReader reader = comando.ExecuteReader();
+
+        while (reader.Read())
+        {
+            tipos.Add(new TipoProduto
+            {
+                Id = reader.GetInt32(0),
+                Nome = reader.GetString(1)
+            });
+        }
+
+        return tipos;
+    }
+
+    public Produto? BuscarPorId(int id, int fornecedorId)
+    {
+        const string sql = @"
+            SELECT *
+            FROM Produto
+            WHERE Id = @Id
+                AND FornecedorId = @FornecedorId;
+        ";
+        
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlCommand comando = new(sql, conexao);
+
+        comando.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+        comando.Parameters.Add("@FornecedorId", SqlDbType.Int).Value = fornecedorId;
+
+        conexao.Open();
+
+        using SqlDataReader reader = comando.ExecuteReader();
+
+        if (!reader.Read())
+            return null;
+
+        return new Produto
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            Nome = reader.GetString(reader.GetOrdinal("Nome")),
+            Valor = reader.IsDBNull(reader.GetOrdinal("Valor"))
+                ? 0 : reader.GetDouble(reader.GetOrdinal("Valor")),
+            TipoId = reader.GetInt32(reader.GetOrdinal("TipoId")),
+            FornecedorId = reader.GetInt32(reader.GetOrdinal("FornecedorId")),
+            Descricao = reader.IsDBNull(reader.GetOrdinal("Descricao"))
+                ? "" : reader.GetString(reader.GetOrdinal("Descricao")),
+            Validade = reader.GetDateTime(reader.GetOrdinal("Validade")),
+            DataHoraCadastro = reader.GetDateTime(reader.GetOrdinal("DataHoraCadastro")),
+            Estoque = reader.IsDBNull(reader.GetOrdinal("Estoque"))
+                ? 0 : reader.GetInt32(reader.GetOrdinal("Estoque")),
+            Foto = reader.IsDBNull(reader.GetOrdinal("Foto"))
+                ? null : (byte[])reader["Foto"]
+        };
     }
 }
