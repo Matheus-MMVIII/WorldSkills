@@ -92,7 +92,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(959, 812);
+            ClientSize = new Size(957, 813);
             Controls.Add(btnNovo);
             Controls.Add(btnEditar);
             Controls.Add(dgvProdutos);
