@@ -109,24 +109,36 @@ public class ProdutoRepository
     }
 
     public bool ExisteNome(string nome, int fornecedorId, int? produtoId = null)
-{
-    const string sql = @"
-        SELECT COUNT(1)
-        FROM Produto
-        WHERE Nome = @Nome
-        AND FornecedorId = @FornecedorId
-        AND (@ProdutoId IS NULL OR Id<> @ProdutoId)
-        ";
-    
-    using SqlConnection conexao = ConexaoBD.CriarConexao();
-    using SqlCommand comando = new(sql, conexao);
+    {
+        const string sql = @"
+            SELECT COUNT(1)
+            FROM Produto
+            WHERE Nome = @Nome
+            AND FornecedorId = @FornecedorId
+            AND (@ProdutoId IS NULL OR Id<> @ProdutoId)
+            ";
+        
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlCommand comando = new(sql, conexao);
 
-    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 100).Value = nome;
-    comando.Parameters.Add("@FornecedorId", SqlDbType.Int).Value = fornecedorId;
-    comando.Parameters.Add("@ProdutoId", SqlDbType.Int).Value = produtoId.HasValue ? produtoId.Value : DBNull.Value;
+        comando.Parameters.Add("@Nome", SqlDbType.VarChar, 100).Value = nome;
+        comando.Parameters.Add("@FornecedorId", SqlDbType.Int).Value = fornecedorId;
+        comando.Parameters.Add("@ProdutoId", SqlDbType.Int).Value = produtoId.HasValue ? produtoId.Value : DBNull.Value;
 
-    conexao.Open();
+        conexao.Open();
 
-    return Convert.ToInt32(comando.ExecuteScalar()) > 0;
-}
+        return Convert.ToInt32(comando.ExecuteScalar()) > 0;
+    }
+
+    private static void AdicionarParametros(SqlCommand comando, Produto produto)
+    {
+        comando.Parameters.Add("@Nome", SqlDbType.VarChar).Value = produto.Nome;
+        comando.Parameters.Add("@Valor", SqlDbType.Float).Value = produto.Valor;
+        comando.Parameters.Add("@TipoId", SqlDbType.Int).Value = produto.TipoId;
+        comando.Parameters.Add("@FornecedorId", SqlDbType.Int).Value = produto.FornecedorId;
+        comando.Parameters.Add("@Descricao", SqlDbType.VarChar, 50).Value = produto.Descricao;
+        comando.Parameters.Add("@Validade", SqlDbType.Date).Value = produto.Validade;
+        comando.Parameters.Add("@Estoque", SqlDbType.Int).Value = produto.Estoque;
+        comando.Parameters.Add("@Foto", SqlDbType.VarBinary, -1).Value = produto.Foto != null ? produto.Foto : DBNull.Value;
+    }
 }
