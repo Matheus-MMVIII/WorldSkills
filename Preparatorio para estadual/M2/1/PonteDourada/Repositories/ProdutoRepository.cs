@@ -107,4 +107,26 @@ public class ProdutoRepository
                 ? null : (byte[])reader["Foto"]
         };
     }
+
+    public bool ExisteNome(string nome, int fornecedorId, int? produtoId = null)
+{
+    const string sql = @"
+        SELECT COUNT(1)
+        FROM Produto
+        WHERE Nome = @Nome
+        AND FornecedorId = @FornecedorId
+        AND (@ProdutoId IS NULL OR Id<> @ProdutoId)
+        ";
+    
+    using SqlConnection conexao = ConexaoBD.CriarConexao();
+    using SqlCommand comando = new(sql, conexao);
+
+    comando.Parameters.Add("@Nome", SqlDbType.VarChar, 100).Value = nome;
+    comando.Parameters.Add("@FornecedorId", SqlDbType.Int).Value = fornecedorId;
+    comando.Parameters.Add("@ProdutoId", SqlDbType.Int).Value = produtoId.HasValue ? produtoId.Value : DBNull.Value;
+
+    conexao.Open();
+
+    return Convert.ToInt32(comando.ExecuteScalar()) > 0;
+}
 }
