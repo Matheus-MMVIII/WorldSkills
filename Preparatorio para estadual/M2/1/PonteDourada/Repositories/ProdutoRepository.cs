@@ -130,6 +130,26 @@ public class ProdutoRepository
         return Convert.ToInt32(comando.ExecuteScalar()) > 0;
     }
 
+    public void Inserir(Produto produto)
+    {
+        const string sql = @"
+            INSERT INTO Produto
+            (Nome, Valor, TipoId, FornecedorId, Descricao, Validade, DataHoraCadastro, Estoque, Foto)
+            VALUES
+            (@Nome, @Valor, @TipoId, @FornecedorId, @Descricao, @Validade, @DataHoraCadastro, @Estoque, @Foto)
+        ";
+
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlCommand comando = new(sql, conexao);
+
+        AdicionarParametros(comando, produto);
+
+        comando.Parameters.Add("@DataHoraCadastro", SqlDbType.DateTime).Value = DateTime.Now;
+
+        conexao.Open();
+        comando.ExecuteNonQuery();
+    }
+
     private static void AdicionarParametros(SqlCommand comando, Produto produto)
     {
         comando.Parameters.Add("@Nome", SqlDbType.VarChar).Value = produto.Nome;
