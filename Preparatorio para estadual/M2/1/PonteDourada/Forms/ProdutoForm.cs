@@ -17,6 +17,16 @@ namespace PonteDourada.Forms
         public ProdutoForm()
         {
             InitializeComponent();
+
+            Load += ProdutoForm_Load;
+
+            btnSalvar.Click += BtnSalvar_Click;
+            btnSelecionarFoto.Click += BtnSelecionarFoto_Click;
+
+            btnCancelar.DialogResult = DialogResult.Cancel;
+
+            AcceptButton = btnSalvar;
+            CancelButton = btnCancelar;
         }
 
         public ProdutoForm(int fornecedorId, int? produtoId = null) : this()
@@ -135,6 +145,89 @@ namespace PonteDourada.Forms
 
             picFoto.Image?.Dispose();
             picFoto.Image = new Bitmap(imagem);
+        }
+
+        private void BtnSalvar_Click(object? sender, EventArgs e)
+        {
+            List<string> erros = new();
+
+            if (cmbTipo.SelectedValue == null)
+                erros.Add("Selecione um tipo de produto.");
+
+            if (string.IsNullOrWhiteSpace(txtNome.Text))
+                erros.Add("Informe o nome do produto.");
+
+            if (!dtpValidade.Checked)
+                erros.Add("Informe a data de validade.");
+            else if (dtpValidade.Value.Date <= DateTime.Today)
+                erros.Add("A validade precisa ser uma data futura.");
+
+            if (nudQuantidade.Value <= 0)
+                erros.Add("A quantidade deve ser maior que zero.");
+
+            if (nudValor.Value <= 0)
+                erros.Add("O valor deve ser maior que zero.");
+
+            string descricao = txtDescricao.Text.Trim();
+
+            if (descricao.Length < 20 || descricao.Length > 50)
+                erros.Add("A descrição deve ter entre 20 e 50 caracteres.");
+
+            if (erros.Count > 0)
+            {
+                MessageBox.Show(
+                    string.Join(Environment.NewLine, erros), "Verifique os dados",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            try
+            {
+                ProdutoRepository repository = new();
+
+                string nome = txtNome.Text.Trim();
+
+                if (repository.ExisteNome(nome, _fornecedorId, _produtoId))
+                {
+                    MessageBox.Show("Você já possui um produto com esse nome.",
+                        "Nome duplicado",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                Produto produto = new()
+                {
+                    Id = _produtoId ?? 0,
+                    Nome = nome,
+                    TipoId = Convert.ToInt32(cmbTipo.SelectedValue),
+                    FornecedorId = _fornecedorId,
+                    Validade = dtpValidade.Value.Date,
+                    Valor = (double)nudValor.Value,
+                    Estoque = (int)nudQuantidade.Value,
+                    Descricao = descricao,
+                    Foto = _fotoBytes
+                };
+
+                if (_produtoId.HasValue)
+                    repository.Atuaizar(produto);
+                else
+                    repository.Inserir(produto);
+
+                MessageBox.Show("Produto salvo com sucesso!",
+                    "Sucesso",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao salvar produto: {ex.Message}",
+                    "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
