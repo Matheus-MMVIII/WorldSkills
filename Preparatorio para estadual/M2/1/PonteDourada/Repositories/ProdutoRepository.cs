@@ -149,11 +149,11 @@ public class ProdutoRepository
         conexao.Open();
         comando.ExecuteNonQuery();
     }
-    
+
     public void Atuaizar(Produto produto)
     {
         const string sql = @"
-            UPDATE Produtos
+            UPDATE Produto
             SET Nome = @Nome,
                 Valor = @Valor,
                 TipoId = @TipoId,

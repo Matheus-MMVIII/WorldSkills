@@ -149,6 +149,7 @@
             // 
             // picFoto
             // 
+            picFoto.BorderStyle = BorderStyle.FixedSingle;
             picFoto.Location = new Point(329, 276);
             picFoto.Name = "picFoto";
             picFoto.Size = new Size(144, 121);
@@ -174,6 +175,7 @@
             Controls.Add(lblTitulo);
             Margin = new Padding(3, 2, 3, 2);
             Name = "ProdutoForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ProdutoForm";
             ((System.ComponentModel.ISupportInitialize)nudQuantidade).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudValor).EndInit();

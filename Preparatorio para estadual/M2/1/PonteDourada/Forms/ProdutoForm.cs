@@ -1,4 +1,6 @@
-﻿using System;
+﻿using PonteDourada.Models;
+using PonteDourada.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,6 +12,7 @@ namespace PonteDourada.Forms
 {
     public partial class ProdutoForm : Form
     {
+
         private readonly int _fornecedorId;
         private readonly int? _produtoId;
         private byte[]? _fotoBytes;
@@ -134,7 +137,7 @@ namespace PonteDourada.Forms
 
         private void ExibirFoto()
         {
-            if (_fotoBytes == null)
+            if (_fotoBytes == null || _fotoBytes.Length == 0)
             {
                 picFoto.Image = null;
                 return;
@@ -143,8 +146,10 @@ namespace PonteDourada.Forms
             using MemoryStream stream = new(_fotoBytes);
             using Image imagem = Image.FromStream(stream);
 
+            Image novaImagem = new Bitmap(imagem);
+
             picFoto.Image?.Dispose();
-            picFoto.Image = new Bitmap(imagem);
+            picFoto.Image = novaImagem;
         }
 
         private void BtnSalvar_Click(object? sender, EventArgs e)
