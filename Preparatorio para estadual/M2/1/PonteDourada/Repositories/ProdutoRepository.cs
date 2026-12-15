@@ -149,6 +149,39 @@ public class ProdutoRepository
         conexao.Open();
         comando.ExecuteNonQuery();
     }
+    
+    public void Atuaizar(Produto produto)
+    {
+        const string sql = @"
+            UPDATE Produtos
+            SET Nome = @Nome,
+                Valor = @Valor,
+                TipoId = @TipoId,
+                FornecedorId = @FornecedorId,
+                Descricao = @Descricao,
+                Validade = @Validade,
+                Estoque = @Estoque,
+                Foto = @Foto
+            WHERE Id = @Id
+                AND FornecedorId = @FornecedorId;
+        ";
+
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
+        using SqlCommand comando = new(sql, conexao);
+
+        AdicionarParametros(comando, produto);
+
+        comando.Parameters.Add("@Id", SqlDbType.Int).Value = produto.Id;
+
+        conexao.Open();
+
+        int linhas = comando.ExecuteNonQuery();
+
+        if (linhas == 0)
+        {
+            throw new Exception("Produto não encontrado para atualização.");
+        }
+    }
 
     private static void AdicionarParametros(SqlCommand comando, Produto produto)
     {
