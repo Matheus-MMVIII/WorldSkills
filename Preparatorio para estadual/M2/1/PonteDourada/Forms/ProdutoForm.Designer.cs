@@ -33,22 +33,24 @@
             txtNome = new TextBox();
             dtpValidade = new DateTimePicker();
             nudQuantidade = new NumericUpDown();
-            numericUpDown1 = new NumericUpDown();
+            nudValor = new NumericUpDown();
             txtDescricao = new TextBox();
             btnSelecionarFoto = new Button();
             btnSalvar = new Button();
             btnCancelar = new Button();
+            picFoto = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)nudQuantidade).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudValor).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picFoto).BeginInit();
             SuspendLayout();
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Segoe UI", 19F);
-            lblTitulo.Location = new Point(12, 9);
+            lblTitulo.Location = new Point(10, 7);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(221, 45);
+            lblTitulo.Size = new Size(176, 36);
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "Novo Produto";
             // 
@@ -56,62 +58,69 @@
             // 
             cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTipo.FormattingEnabled = true;
-            cmbTipo.Location = new Point(12, 86);
+            cmbTipo.Location = new Point(10, 64);
+            cmbTipo.Margin = new Padding(3, 2, 3, 2);
             cmbTipo.Name = "cmbTipo";
-            cmbTipo.Size = new Size(314, 28);
+            cmbTipo.Size = new Size(275, 23);
             cmbTipo.TabIndex = 1;
             // 
             // txtNome
             // 
-            txtNome.Location = new Point(12, 171);
+            txtNome.Location = new Point(10, 128);
+            txtNome.Margin = new Padding(3, 2, 3, 2);
             txtNome.MaxLength = 100;
             txtNome.Name = "txtNome";
-            txtNome.Size = new Size(678, 27);
+            txtNome.Size = new Size(594, 23);
             txtNome.TabIndex = 2;
             txtNome.Text = "Nome do produto";
             // 
             // dtpValidade
             // 
             dtpValidade.CustomFormat = "dd/MM/yyyy";
-            dtpValidade.Location = new Point(12, 268);
+            dtpValidade.Location = new Point(10, 201);
+            dtpValidade.Margin = new Padding(3, 2, 3, 2);
             dtpValidade.Name = "dtpValidade";
             dtpValidade.ShowCheckBox = true;
-            dtpValidade.Size = new Size(314, 27);
+            dtpValidade.Size = new Size(275, 23);
             dtpValidade.TabIndex = 3;
             // 
             // nudQuantidade
             // 
-            nudQuantidade.Location = new Point(376, 86);
+            nudQuantidade.Location = new Point(329, 64);
+            nudQuantidade.Margin = new Padding(3, 2, 3, 2);
             nudQuantidade.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
             nudQuantidade.Name = "nudQuantidade";
-            nudQuantidade.Size = new Size(314, 27);
+            nudQuantidade.Size = new Size(275, 23);
             nudQuantidade.TabIndex = 4;
             // 
-            // numericUpDown1
+            // nudValor
             // 
-            numericUpDown1.DecimalPlaces = 2;
-            numericUpDown1.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
-            numericUpDown1.Location = new Point(376, 268);
-            numericUpDown1.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(314, 27);
-            numericUpDown1.TabIndex = 5;
-            numericUpDown1.ThousandsSeparator = true;
+            nudValor.DecimalPlaces = 2;
+            nudValor.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
+            nudValor.Location = new Point(329, 201);
+            nudValor.Margin = new Padding(3, 2, 3, 2);
+            nudValor.Maximum = new decimal(new int[] { 100000000, 0, 0, 0 });
+            nudValor.Name = "nudValor";
+            nudValor.Size = new Size(275, 23);
+            nudValor.TabIndex = 5;
+            nudValor.ThousandsSeparator = true;
             // 
             // txtDescricao
             // 
-            txtDescricao.Location = new Point(12, 368);
+            txtDescricao.Location = new Point(10, 276);
+            txtDescricao.Margin = new Padding(3, 2, 3, 2);
             txtDescricao.MaxLength = 0;
             txtDescricao.Multiline = true;
             txtDescricao.Name = "txtDescricao";
-            txtDescricao.Size = new Size(314, 160);
+            txtDescricao.Size = new Size(275, 121);
             txtDescricao.TabIndex = 6;
             // 
             // btnSelecionarFoto
             // 
-            btnSelecionarFoto.Location = new Point(547, 417);
+            btnSelecionarFoto.Location = new Point(479, 313);
+            btnSelecionarFoto.Margin = new Padding(3, 2, 3, 2);
             btnSelecionarFoto.Name = "btnSelecionarFoto";
-            btnSelecionarFoto.Size = new Size(143, 43);
+            btnSelecionarFoto.Size = new Size(125, 32);
             btnSelecionarFoto.TabIndex = 7;
             btnSelecionarFoto.Text = "Selediconar Foto";
             btnSelecionarFoto.UseVisualStyleBackColor = true;
@@ -119,9 +128,10 @@
             // btnSalvar
             // 
             btnSalvar.Font = new Font("Segoe UI", 13F);
-            btnSalvar.Location = new Point(530, 542);
+            btnSalvar.Location = new Point(464, 406);
+            btnSalvar.Margin = new Padding(3, 2, 3, 2);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(160, 56);
+            btnSalvar.Size = new Size(140, 42);
             btnSalvar.TabIndex = 8;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
@@ -129,32 +139,45 @@
             // btnCancelar
             // 
             btnCancelar.Font = new Font("Segoe UI", 13F);
-            btnCancelar.Location = new Point(324, 542);
+            btnCancelar.Location = new Point(284, 406);
+            btnCancelar.Margin = new Padding(3, 2, 3, 2);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(160, 56);
+            btnCancelar.Size = new Size(140, 42);
             btnCancelar.TabIndex = 9;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
             // 
+            // picFoto
+            // 
+            picFoto.Location = new Point(329, 276);
+            picFoto.Name = "picFoto";
+            picFoto.Size = new Size(144, 121);
+            picFoto.SizeMode = PictureBoxSizeMode.Zoom;
+            picFoto.TabIndex = 10;
+            picFoto.TabStop = false;
+            // 
             // ProdutoForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(702, 603);
+            ClientSize = new Size(614, 452);
+            Controls.Add(picFoto);
             Controls.Add(btnCancelar);
             Controls.Add(btnSalvar);
             Controls.Add(btnSelecionarFoto);
             Controls.Add(txtDescricao);
-            Controls.Add(numericUpDown1);
+            Controls.Add(nudValor);
             Controls.Add(nudQuantidade);
             Controls.Add(dtpValidade);
             Controls.Add(txtNome);
             Controls.Add(cmbTipo);
             Controls.Add(lblTitulo);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "ProdutoForm";
             Text = "ProdutoForm";
             ((System.ComponentModel.ISupportInitialize)nudQuantidade).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudValor).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picFoto).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -166,10 +189,11 @@
         private TextBox txtNome;
         private DateTimePicker dtpValidade;
         private NumericUpDown nudQuantidade;
-        private NumericUpDown numericUpDown1;
+        private NumericUpDown nudValor;
         private TextBox txtDescricao;
         private Button btnSelecionarFoto;
         private Button btnSalvar;
         private Button btnCancelar;
+        private PictureBox picFoto;
     }
 }

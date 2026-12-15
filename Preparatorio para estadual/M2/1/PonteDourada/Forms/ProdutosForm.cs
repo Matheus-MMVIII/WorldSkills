@@ -26,6 +26,7 @@ namespace PonteDourada.Forms
             dgvProdutos.CellFormatting += DvgProdutos_CellFormatting;
 
             btnEditar.Click += BtnEditar_Click;
+            btnNovo.Click += BtnNovo_Click;
         }
 
         public ProdutosForm(Usuario usuario) : this()
@@ -135,10 +136,22 @@ namespace PonteDourada.Forms
                 dgvProdutos.SelectedRows[0].Cells["Id"].Value
             );
 
-            MessageBox.Show(
-                $"Produto selecionado: {produtoId}",
-                "Seleção realizada"
-            );
+            using ProdutoForm form = new(_fornecedorId, produtoId);
+
+            if (form.ShowDialog(this) == DialogResult.OK)
+            {
+                CarregarProdutos();
+            }
+        }
+
+        private void BtnNovo_Click(object? sender, EventArgs e)
+        {
+            using ProdutoForm form = new(_fornecedorId);
+
+            if (form.ShowDialog(this) == DialogResult.OK)
+            {
+                CarregarProdutos();
+            }
         }
     }
 }
