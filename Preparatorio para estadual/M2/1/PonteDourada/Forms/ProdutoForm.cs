@@ -103,5 +103,38 @@ namespace PonteDourada.Forms
 
             ExibirFoto();
         }
+
+        private void BtnSelecionarFoto_Click(object? sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new();
+
+            dialog.Filter = "Imagens|*.jpg;*.jpeg;*.png;*.bmp";
+
+            dialog.Title = "Selecionar foto do produto";
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                return;
+            }
+
+            _fotoBytes = File.ReadAllBytes(dialog.FileName);
+
+            ExibirFoto();
+        }
+
+        private void ExibirFoto()
+        {
+            if (_fotoBytes == null)
+            {
+                picFoto.Image = null;
+                return;
+            }
+
+            using MemoryStream stream = new(_fotoBytes);
+            using Image imagem = Image.FromStream(stream);
+
+            picFoto.Image?.Dispose();
+            picFoto.Image = new Bitmap(imagem);
+        }
     }
 }
