@@ -82,7 +82,7 @@ public class SolicitacaoRepository
 
         List<SolicitacaoResumo> solicitacoes = new();
 
-        using SqlConnection conexao = ConexaoBDWindows.CriarConexao();
+        using SqlConnection conexao = ConexaoBD.CriarConexao();
 
         using SqlCommand comando = new(sql, conexao);
 

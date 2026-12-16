@@ -30,9 +30,9 @@ public class AutenticacaoService
         if (usuario == null)
             return null;
 
-        string hashInformado = GerarHash(senha);
+        //string hashInformado = GerarHash(senha);
 
-        if (!string.Equals(hashInformado, usuario.SenhaHash, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(senha, usuario.SenhaHash, StringComparison.OrdinalIgnoreCase))
         {
             return null;
         }

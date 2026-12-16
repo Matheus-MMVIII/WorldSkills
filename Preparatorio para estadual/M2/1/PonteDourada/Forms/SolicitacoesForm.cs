@@ -224,4 +224,14 @@ public partial class SolicitacoesForm : Form
             e.ToolTipText = solicitacao.Descricao;
         }
     }
+
+    private void lblUsuario_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label1_Click(object sender, EventArgs e)
+    {
+
+    }
 }
